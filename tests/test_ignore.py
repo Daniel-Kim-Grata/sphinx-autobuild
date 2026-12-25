@@ -1,5 +1,3 @@
-import os
-
 import pytest
 
 from sphinx_autobuild.filter import IgnoreFilter
@@ -79,9 +77,11 @@ def test_multiple_both():
 
 
 @pytest.mark.parametrize("val", [None, "0", "", "y", "1", "whatever"])
-def test_debug(val, capfd):
-    if val is not None:
-        os.environ["SPHINX_AUTOBUILD_DEBUG"] = val
+def test_debug(val, capfd, monkeypatch):
+    if val is None:
+        monkeypatch.delenv("SPHINX_AUTOBUILD_DEBUG", raising=False)
+    else:
+        monkeypatch.setenv("SPHINX_AUTOBUILD_DEBUG", val)
     ignore_handler = IgnoreFilter([], [])
     ignore_handler("dummyfile")
     captured = capfd.readouterr()
