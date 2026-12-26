@@ -29,7 +29,7 @@ It can be installed using pip:
 Usage
 =====
 
-To build a classical Sphinx documentation set, run:
+If ``conf.py`` is in ``docs/``, run this command from the project root.
 
 .. code-block:: bash
 
@@ -40,6 +40,14 @@ and start watching for changes in the ``docs/`` directory.
 When a change is detected in ``docs/``, the documentation is rebuilt
 and any open browser windows are reloaded automatically.
 ``KeyboardInterrupt`` (``ctrl`` + ``c``) will stop the server.
+
+With separate source and build directories (``sphinx-quickstart --sep docs``),
+``conf.py`` is in ``docs/source/``.
+Run this command from the project root instead.
+
+.. code-block:: bash
+
+   sphinx-autobuild docs/source docs/build/html
 
 Command line options
 ====================
